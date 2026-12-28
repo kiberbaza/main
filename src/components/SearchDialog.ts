@@ -1,6 +1,6 @@
 import type { Manifest } from '../types';
 import { renderCategoryIcon } from './Icons';
-import { KiberSearchEngine } from '../search/engine';
+import type { KiberSearchEngine } from '../search/engine';
 import {
   clearSearchHistory,
   isSearchHistoryEnabled,
@@ -108,6 +108,7 @@ function loadRecentVisits(): { route: string; title: string; iconSlug?: string }
 export interface SearchController {
   open(trigger?: HTMLElement | null): void;
   close(restoreFocus?: boolean): void;
+  preload(): void;
 }
 
 export function initSearchDialog(params: {
@@ -147,20 +148,24 @@ export function initSearchDialog(params: {
     `;
   }
 
-  async function ensureIndexLoaded() {
+  async function ensureIndexLoaded(renderUi = true) {
     if (loadState === 'ready' || loadState === 'loading') return;
     loadState = 'loading';
-    render();
+    if (renderUi && dialog.open) render();
     try {
-      const res = await fetch(assetUrl('data/search-index.json'));
+      // Load search engine chunk & search index JSON concurrently
+      const [{ KiberSearchEngine: EngineCtor }, res] = await Promise.all([
+        import('../search/engine'),
+        fetch(assetUrl('data/search-index.json'))
+      ]);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = (await res.json()) as SearchIndexPayload;
-      engine = new KiberSearchEngine(payload);
+      engine = new EngineCtor(payload);
       loadState = 'ready';
     } catch {
       loadState = 'error';
     }
-    render();
+    if (dialog.open) render();
   }
 
   function getFocusableItems(): HTMLAnchorElement[] {
@@ -710,6 +715,8 @@ export function initSearchDialog(params: {
 
   for (const trigger of openTriggers) {
     trigger.addEventListener('click', () => open(trigger));
+    trigger.addEventListener('pointerenter', () => void ensureIndexLoaded(false), { once: true, passive: true });
+    trigger.addEventListener('focus', () => void ensureIndexLoaded(false), { once: true, passive: true });
   }
 
   window.addEventListener('keydown', (e) => {
@@ -737,5 +744,11 @@ export function initSearchDialog(params: {
     }
   });
 
-  return { open, close };
+  return {
+    open,
+    close,
+    preload: () => {
+      void ensureIndexLoaded(false);
+    }
+  };
 }

@@ -1,23 +1,21 @@
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/prose.css';
-import './styles/onboarding.css';
 
 import type { DocPayload, Manifest } from './types';
 import { initReactiveMatrix } from './components/ReactiveMatrix';
 import { initThemeManager } from './components/ThemeManager';
 import { initBackToTop } from './components/BackToTop';
-import { initFooterEasterEgg } from './components/FooterEasterEgg';
 import { initSidebar, type SidebarController } from './components/SidebarTree';
 import { initSearchDialog, recordRecentVisit, type SearchController } from './components/SearchDialog';
-import { ONBOARDING_DECK } from './onboarding/slides';
 import { OnboardingStore } from './onboarding/storage';
 import {
   OnboardingAnalytics,
   resolveProductionAnalyticsEndpoint
 } from './onboarding/analytics';
-import { initOnboardingModal, type OnboardingController } from './onboarding/OnboardingModal';
+import type { OnboardingController } from './onboarding/OnboardingModal';
 import { assetUrl } from './utils/assetUrl';
 import {
   clearTocRail,
@@ -79,9 +77,22 @@ async function bootstrap() {
     document.getElementById('back-to-top-progress') as SVGCircleElement | null
   );
 
-  initFooterEasterEgg(
-    document.getElementById('footer-easter-egg') as HTMLButtonElement | null
-  );
+  // Lazy-load Footer Easter Egg chunk only if user clicks the footer signature
+  const easterBtn = document.getElementById('footer-easter-egg') as HTMLButtonElement | null;
+  if (easterBtn) {
+    let easterInitPromise: Promise<void> | null = null;
+    easterBtn.addEventListener(
+      'click',
+      () => {
+        if (easterInitPromise) return;
+        easterInitPromise = import('./components/FooterEasterEgg').then(({ initFooterEasterEgg }) => {
+          initFooterEasterEgg(easterBtn);
+          easterBtn.click();
+        });
+      },
+      { once: true }
+    );
+  }
 
   const headerSearchBtn = document.getElementById('header-search-btn') as HTMLButtonElement;
   const pageRoot = document.getElementById('page-root')!;
@@ -178,10 +189,13 @@ async function bootstrap() {
     }
   });
 
-  // Load manifest
+  // Load manifest (matches <link rel="preload" as="fetch" crossorigin="anonymous"> cleanly)
   let manifest: Manifest;
   try {
-    const res = await fetch(assetUrl('data/manifest.json'));
+    const res = await fetch(assetUrl('data/manifest.json'), {
+      mode: 'cors',
+      credentials: 'same-origin'
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     manifest = (await res.json()) as Manifest;
   } catch (err) {
@@ -195,7 +209,7 @@ async function bootstrap() {
     return;
   }
 
-  const onboardingStore = new OnboardingStore({ totalSlides: ONBOARDING_DECK.slides.length });
+  const onboardingStore = new OnboardingStore({ totalSlides: 5 });
   const analyticsEndpoint = resolveProductionAnalyticsEndpoint(
     import.meta.env.VITE_ANALYTICS_ENDPOINT,
     window.location,
@@ -215,16 +229,29 @@ async function bootstrap() {
       void onboardingAnalytics.retryPendingIfNeeded().catch(() => {});
     });
   }
+
   const onboardingDialog = document.getElementById('onboarding-dialog') as HTMLDialogElement | null;
-  const onboarding: OnboardingController | null = onboardingDialog
-    ? initOnboardingModal({
-        dialog: onboardingDialog,
-        deck: ONBOARDING_DECK,
-        store: onboardingStore,
-        analytics: onboardingAnalytics,
-        appShell
-      })
-    : null;
+  let onboardingCtrl: OnboardingController | null = null;
+  let onboardingLoadPromise: Promise<OnboardingController | null> | null = null;
+
+  async function ensureOnboardingLoaded(): Promise<OnboardingController | null> {
+    if (onboardingCtrl) return onboardingCtrl;
+    if (!onboardingDialog) return null;
+    if (!onboardingLoadPromise) {
+      onboardingLoadPromise = import('./onboarding/lazyOnboarding').then(
+        ({ mountOnboardingExperience }) => {
+          onboardingCtrl = mountOnboardingExperience({
+            dialog: onboardingDialog,
+            store: onboardingStore,
+            analytics: onboardingAnalytics,
+            appShell
+          });
+          return onboardingCtrl;
+        }
+      );
+    }
+    return onboardingLoadPromise;
+  }
 
   // Convenient dev/QA helper for inspecting or resetting onboarding state
   (window as unknown as Record<string, unknown>).__kiberbazaOnboarding = {
@@ -233,7 +260,9 @@ async function bootstrap() {
       onboardingAnalytics.reset();
     },
     resetTourOnly: () => onboardingStore.reset(),
-    openReplay: () => onboarding?.open({ replay: true }),
+    openReplay: () => {
+      void ensureOnboardingLoaded().then((ctrl) => ctrl?.open({ replay: true }));
+    },
     getState: () => onboardingStore.load(),
     getAnalyticsState: () => onboardingAnalytics.loadState()
   };
@@ -253,7 +282,9 @@ async function bootstrap() {
     ],
     workspaceLayout,
     appShell,
-    onOpenOnboarding: (trigger) => onboarding?.open({ replay: true, trigger })
+    onOpenOnboarding: (trigger) => {
+      void ensureOnboardingLoaded().then((ctrl) => ctrl?.open({ replay: true, trigger }));
+    }
   });
 
   const search: SearchController = initSearchDialog({
@@ -269,7 +300,17 @@ async function bootstrap() {
     }
   });
 
+  // Bounded LRU cache (max 30 articles) to keep RAM predictable during long sessions
+  const MAX_DOC_CACHE = 30;
   const docCache = new Map<string, DocPayload>();
+  function cacheDoc(slug: string, payload: DocPayload) {
+    if (docCache.has(slug)) docCache.delete(slug);
+    docCache.set(slug, payload);
+    if (docCache.size > MAX_DOC_CACHE) {
+      const oldestKey = docCache.keys().next().value;
+      if (oldestKey !== undefined) docCache.delete(oldestKey);
+    }
+  }
   let renderSeq = 0;
   let isFirstRender = true;
 
@@ -281,7 +322,12 @@ async function bootstrap() {
 
     if (parsed.kind === 'home' || (parsed.kind === 'doc' && parsed.slug === manifest.homeSlug)) {
       clearTocRail(tocRail, tocNav, contentColumns);
-      renderDashboard(pageRoot, manifest, (trigger) => search.open(trigger));
+      renderDashboard(
+        pageRoot,
+        manifest,
+        (trigger) => search.open(trigger),
+        () => search.preload()
+      );
       sidebar.setActiveRoute('#/', initialLoad);
       matrix?.setEnabled(true);
       document.title = 'KiberБАЗА — База знаний тьюторов KIBERone';
@@ -319,7 +365,7 @@ async function bootstrap() {
         const res = await fetch(assetUrl(`data/docs/${encodeURIComponent(parsed.slug)}.json`));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         doc = (await res.json()) as DocPayload;
-        docCache.set(parsed.slug, doc);
+        cacheDoc(parsed.slug, doc);
       } catch {
         if (seq !== renderSeq) return;
         clearTocRail(tocRail, tocNav, contentColumns);
@@ -371,7 +417,10 @@ async function bootstrap() {
   await renderRoute();
 
   // Auto-open interactive onboarding on first visit AFTER initial route/anchor renders
-  onboarding?.maybeAutoOpen();
+  // Returning users skip downloading the onboarding chunk completely!
+  if (onboardingStore.shouldAutoOpen()) {
+    void ensureOnboardingLoaded().then((ctrl) => ctrl?.maybeAutoOpen());
+  }
 }
 
 bootstrap();

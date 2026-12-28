@@ -83,9 +83,20 @@ export function initSidebar(params: {
   } = params;
 
   const openBranches = loadOpenBranches();
+  const desktopMq = window.matchMedia('(min-width: 1024px)');
+  let desktopRendered = false;
+  let mobileRendered = false;
+  let currentActiveRoute = '#/';
 
   const sectionNodes = tree.filter((n) => n.children.length > 0);
   const standaloneNodes = tree.filter((n) => n.children.length === 0 && n.slug !== 'novomu-tyutoru');
+
+  function getMountedRoots(): HTMLElement[] {
+    const roots: HTMLElement[] = [];
+    if (desktopRendered) roots.push(desktopContainer);
+    if (mobileRendered) roots.push(mobileContainer);
+    return roots;
+  }
 
   function updateCollapseAllButtons() {
     const hasOpen = openBranches.size > 0;
@@ -100,7 +111,7 @@ export function initSidebar(params: {
     saveOpenBranches(openBranches);
 
     const selector = `.nav-branch[data-uid="${CSS.escape(uid)}"]`;
-    for (const rootEl of [desktopContainer, mobileContainer]) {
+    for (const rootEl of getMountedRoots()) {
       const branch = rootEl.querySelector<HTMLElement>(selector);
       if (!branch) continue;
       branch.classList.toggle('is-open', open);
@@ -117,7 +128,7 @@ export function initSidebar(params: {
     openBranches.clear();
     saveOpenBranches(openBranches);
 
-    for (const rootEl of [desktopContainer, mobileContainer]) {
+    for (const rootEl of getMountedRoots()) {
       rootEl.querySelectorAll<HTMLElement>('.nav-branch.is-open').forEach((branch) => {
         branch.classList.remove('is-open');
         const toggleBtn = branch.querySelector<HTMLButtonElement>(':scope > .nav-branch__row button[aria-expanded]');
@@ -257,8 +268,43 @@ export function initSidebar(params: {
     }
   }
 
-  renderNodes(desktopContainer, false);
-  renderNodes(mobileContainer, true);
+  function syncActiveClassInRoot(rootEl: HTMLElement, normalized: string) {
+    rootEl.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
+    if (normalized !== '#/') {
+      const escaped = CSS.escape(normalized);
+      rootEl.querySelectorAll<HTMLElement>(`[data-route="${escaped}"]`).forEach((el) => {
+        el.classList.add('is-active');
+      });
+    }
+  }
+
+  function ensureDesktopRendered() {
+    if (desktopRendered) return;
+    desktopRendered = true;
+    renderNodes(desktopContainer, false);
+    syncActiveClassInRoot(desktopContainer, currentActiveRoute);
+  }
+
+  function ensureMobileRendered() {
+    if (mobileRendered) return;
+    mobileRendered = true;
+    renderNodes(mobileContainer, true);
+    syncActiveClassInRoot(mobileContainer, currentActiveRoute);
+  }
+
+  // Lazy DOM optimization: mount ONLY the desktop tree on desktop;
+  // mobile drawer tree mounts on demand when opened (saves ~722 DOM nodes on desktop, ~1444 on initial mobile!)
+  if (desktopMq.matches) {
+    ensureDesktopRendered();
+  }
+
+  desktopMq.addEventListener('change', (ev) => {
+    if (ev.matches) {
+      ensureDesktopRendered();
+      setActiveRoute(currentActiveRoute, true);
+    }
+  });
+
   updateCollapseAllButtons();
 
   for (const btn of collapseAllBtns) {
@@ -294,6 +340,7 @@ export function initSidebar(params: {
   // Mobile drawer using native <dialog> + inert background
   function openMobileDrawer() {
     if (mobileDialog.open) return;
+    ensureMobileRendered();
     appShell.inert = true;
     mobileOpenBtn.setAttribute('aria-expanded', 'true');
     mobileDialog.showModal();
@@ -323,6 +370,7 @@ export function initSidebar(params: {
 
   function setActiveRoute(route: string, isInitialOrDirect = false) {
     const normalized = route || '#/';
+    currentActiveRoute = normalized;
     const ancestors = findAncestorUids(tree, normalized) || [];
 
     for (const uid of ancestors) {
@@ -332,8 +380,12 @@ export function initSidebar(params: {
     }
 
     document
-      .querySelectorAll('.sidebar .is-active, .drawer-panel .is-active')
+      .querySelectorAll('.sidebar__home-link.is-active')
       .forEach((el) => el.classList.remove('is-active'));
+
+    for (const rootEl of getMountedRoots()) {
+      syncActiveClassInRoot(rootEl, normalized);
+    }
 
     document.querySelectorAll<HTMLElement>('[data-nav-home]').forEach((el) => {
       el.classList.toggle('is-active', normalized === '#/');
@@ -342,19 +394,19 @@ export function initSidebar(params: {
     if (normalized !== '#/') {
       const escaped = CSS.escape(normalized);
       document
-        .querySelectorAll<HTMLElement>(`.sidebar [data-route="${escaped}"], .drawer-panel [data-route="${escaped}"]`)
-        .forEach((el) => {
-          el.classList.add('is-active');
-        });
+        .querySelectorAll<HTMLElement>(`.sidebar__home-link[data-route="${escaped}"]`)
+        .forEach((el) => el.classList.add('is-active'));
 
-      const desktopActive = desktopScrollContainer.querySelector<HTMLElement>(
-        `[data-route="${escaped}"]`
-      );
-      if (
-        desktopActive &&
-        (isInitialOrDirect || !isElementVisibleInScrollContainer(desktopActive, desktopScrollContainer))
-      ) {
-        desktopActive.scrollIntoView({ block: 'nearest' });
+      if (desktopRendered) {
+        const desktopActive = desktopScrollContainer.querySelector<HTMLElement>(
+          `[data-route="${escaped}"]`
+        );
+        if (
+          desktopActive &&
+          (isInitialOrDirect || !isElementVisibleInScrollContainer(desktopActive, desktopScrollContainer))
+        ) {
+          desktopActive.scrollIntoView({ block: 'nearest' });
+        }
       }
     }
   }

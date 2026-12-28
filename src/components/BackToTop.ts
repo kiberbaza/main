@@ -9,24 +9,35 @@ export function initBackToTop(btn: HTMLButtonElement | null, progressCircle: SVG
   progressCircle.style.strokeDashoffset = `${RING_CIRCUMFERENCE}`;
 
   let ticking = false;
+  let cachedMaxScroll = 1;
+  let lastVisible: boolean | null = null;
+  let lastOffset = '';
+
+  function recalcMaxScroll() {
+    cachedMaxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+  }
 
   function update() {
     ticking = false;
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const maxScroll = Math.max(
-      1,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
-    const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+    const progress = Math.min(1, Math.max(0, scrollTop / cachedMaxScroll));
+    const shouldShow = scrollTop > SHOW_THRESHOLD_PX;
 
-    if (scrollTop > SHOW_THRESHOLD_PX) {
-      btn!.hidden = false;
-    } else {
-      btn!.hidden = true;
+    if (shouldShow !== lastVisible) {
+      lastVisible = shouldShow;
+      btn!.hidden = !shouldShow;
     }
 
-    const offset = RING_CIRCUMFERENCE * (1 - progress);
-    progressCircle!.style.strokeDashoffset = `${offset.toFixed(2)}`;
+    if (shouldShow || lastOffset === '') {
+      const offset = (RING_CIRCUMFERENCE * (1 - progress)).toFixed(2);
+      if (offset !== lastOffset) {
+        lastOffset = offset;
+        progressCircle!.style.strokeDashoffset = offset;
+      }
+    }
   }
 
   function onScroll() {
@@ -34,6 +45,11 @@ export function initBackToTop(btn: HTMLButtonElement | null, progressCircle: SVG
       ticking = true;
       requestAnimationFrame(update);
     }
+  }
+
+  function refresh() {
+    recalcMaxScroll();
+    update();
   }
 
   btn.addEventListener('click', () => {
@@ -45,8 +61,8 @@ export function initBackToTop(btn: HTMLButtonElement | null, progressCircle: SVG
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
+  window.addEventListener('resize', refresh, { passive: true });
+  refresh();
 
-  return { refresh: update };
+  return { refresh };
 }

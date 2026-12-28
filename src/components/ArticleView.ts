@@ -66,8 +66,10 @@ function showCopyToast(message: string) {
 export function renderDashboard(
   container: HTMLElement,
   manifest: Manifest,
-  onOpenSearch: (trigger?: HTMLElement | null) => void
+  onOpenSearch: (trigger?: HTMLElement | null) => void,
+  onPreloadSearch?: () => void
 ) {
+  const isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let savedPaused = false;
   try {
@@ -189,17 +191,10 @@ export function renderDashboard(
                 <h3 class="sr-only">${escapeHtml(t.title)}</h3>
                 <div class="tool-card__logo-wrap">
                   <img
-                    class="tool-card__logo tool-card__logo--dark ${t.key === 'arena' ? 'tool-card__logo--arena' : ''}"
-                    src="${assetUrl(`media/logo-tool-${t.key}-dark.png`)}"
-                    alt="${escapeHtml(t.title)}"
-                    width="220"
-                    height="34"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <img
-                    class="tool-card__logo tool-card__logo--light ${t.key === 'arena' ? 'tool-card__logo--arena' : ''}"
-                    src="${assetUrl(`media/logo-tool-${t.key}-light.png`)}"
+                    class="tool-card__logo${t.key === 'arena' ? ' tool-card__logo--arena' : ''}"
+                    src="${assetUrl(`media/logo-tool-${t.key}-${isLightTheme ? 'light' : 'dark'}.png`)}"
+                    data-theme-src-dark="${assetUrl(`media/logo-tool-${t.key}-dark.png`)}"
+                    data-theme-src-light="${assetUrl(`media/logo-tool-${t.key}-light.png`)}"
                     alt="${escapeHtml(t.title)}"
                     width="220"
                     height="34"
@@ -260,7 +255,13 @@ export function renderDashboard(
   `;
 
   const searchBtn = container.querySelector<HTMLButtonElement>('#dash-search-trigger');
-  searchBtn?.addEventListener('click', () => onOpenSearch(searchBtn));
+  if (searchBtn) {
+    searchBtn.addEventListener('click', () => onOpenSearch(searchBtn));
+    if (onPreloadSearch) {
+      searchBtn.addEventListener('pointerenter', onPreloadSearch, { once: true, passive: true });
+      searchBtn.addEventListener('focus', onPreloadSearch, { once: true, passive: true });
+    }
+  }
 
   const mascotImg = container.querySelector<HTMLImageElement>('#romchik-mascot');
   const mascotBtn = container.querySelector<HTMLButtonElement>('#mascot-toggle-btn');
@@ -479,7 +480,7 @@ function setupTocRail(
     }
   }
 
-  tocNav.addEventListener('click', (e) => {
+  const onTocClick = (e: Event) => {
     const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-toc-target]');
     if (!link) return;
     e.preventDefault();
@@ -491,7 +492,8 @@ function setupTocRail(
       markActive(id);
       history.replaceState(null, '', `#/doc/${slug}?s=${id}`);
     }
-  });
+  };
+  tocNav.addEventListener('click', onTocClick);
 
   if (headings.length > 0) {
     let spyTicking = false;
@@ -531,8 +533,13 @@ function setupTocRail(
     updateActiveHeading();
 
     activeTocCleanup = () => {
+      tocNav.removeEventListener('click', onTocClick);
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
+    };
+  } else {
+    activeTocCleanup = () => {
+      tocNav.removeEventListener('click', onTocClick);
     };
   }
 }

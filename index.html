@@ -10,12 +10,7 @@
     />
     <title>KiberБАЗА — База знаний тьюторов KIBERone</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap"
-    />
+    <link rel="preload" href="/data/manifest.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
     <script>
       (function () {
         try {
@@ -55,23 +50,30 @@
             <a href="#/" class="brand-logo" aria-label="KiberБАЗА — на главную">
               <span class="brand-logo__frame">
                 <img
-                  class="brand-logo__img brand-logo__img--dark"
+                  id="brand-logo-img"
+                  class="brand-logo__img"
                   src="/media/logo-kiberbaza-dark.png"
                   alt="KiberБАЗА"
                   width="172"
                   height="28"
                   decoding="async"
-                />
-                <img
-                  class="brand-logo__img brand-logo__img--light"
-                  src="/media/logo-kiberbaza-light.png"
-                  alt="KiberБАЗА"
-                  width="172"
-                  height="28"
-                  decoding="async"
+                  fetchpriority="high"
                 />
               </span>
             </a>
+            <script>
+              (function () {
+                var img = document.getElementById('brand-logo-img');
+                if (!img) return;
+                var darkSrc = img.getAttribute('src') || '';
+                var lightSrc = darkSrc.replace('logo-kiberbaza-dark.png', 'logo-kiberbaza-light.png');
+                img.dataset.themeSrcDark = darkSrc;
+                img.dataset.themeSrcLight = lightSrc;
+                if (document.documentElement.getAttribute('data-theme') === 'light') {
+                  img.src = lightSrc;
+                }
+              })();
+            </script>
           </div>
 
           <div class="site-header__actions">

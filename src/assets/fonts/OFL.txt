@@ -1,0 +1,8 @@
+SIL OPEN FONT LICENSE Version 1.1
+
+This directory contains self-hosted WOFF2 font subsets for:
+- Nunito (Copyright 2014 The Nunito Project Authors, https://github.com/googlefonts/nunito)
+- JetBrains Mono (Copyright 2020 The JetBrains Mono Project Authors, https://github.com/JetBrains/JetBrainsMono)
+
+Both font families are distributed under the SIL Open Font License 1.1:
+https://openfontlicense.org/
