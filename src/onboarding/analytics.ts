@@ -116,7 +116,10 @@ export class FetchAnalyticsTransport implements AnalyticsTransport {
   ) {
     this.endpoint = endpoint;
     this.timeoutMs = options?.timeoutMs ?? FETCH_TIMEOUT_MS;
-    this.fetchImpl = options?.fetchImpl ?? fetch;
+    // Wrap globalThis.fetch so browsers never throw "TypeError: Illegal invocation"
+    // from calling Window.fetch with `this` bound to FetchAnalyticsTransport.
+    this.fetchImpl =
+      options?.fetchImpl ?? ((input, init) => globalThis.fetch(input, init));
   }
 
   async send(payload: AnalyticsSendPayload): Promise<AnalyticsTransportResult> {
@@ -137,7 +140,8 @@ export class FetchAnalyticsTransport implements AnalyticsTransport {
         : null;
 
     try {
-      const res = await this.fetchImpl(this.endpoint, {
+      const doFetch = this.fetchImpl;
+      const res = await doFetch(this.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cleanPayload),

@@ -108,10 +108,14 @@ async function run() {
     );
   });
 
-  // 3. Mocked fetch: verifies exact HTTP options, strict 5-field JSON, HTTP 200 + {ok:true}
-  await test('FetchAnalyticsTransport sends exact POST headers/options and validates 200 + {ok:true}', async () => {
+  // 3. Mocked fetch: verifies exact HTTP options, strict 5-field JSON, HTTP 200 + {ok:true}, and safe `this` binding
+  await test('FetchAnalyticsTransport sends exact POST headers/options, avoids Illegal invocation, and validates 200 + {ok:true}', async () => {
     const captured: { url: string; init: RequestInit }[] = [];
-    const mockFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const mockFetch = (async function (this: unknown, input: RequestInfo | URL, init?: RequestInit) {
+      // Simulate real browser Window.fetch Illegal invocation check
+      if (this !== undefined && this !== globalThis) {
+        throw new TypeError("Failed to execute 'fetch' on 'Window': Illegal invocation");
+      }
       captured.push({ url: String(input), init: init || {} });
       return new Response(JSON.stringify({ ok: true }), {
         status: 200,
