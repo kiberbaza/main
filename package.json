@@ -1,0 +1,18 @@
+{
+  "name": "kiberbaza-docs",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-content.mjs",
+    "test:search": "node tests/search-quality.ts",
+    "test:onboarding": "node tests/onboarding.test.ts",
+    "dev": "vite",
+    "build": "node scripts/build-content.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

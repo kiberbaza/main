@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local environment overrides with private keys (keep public .env.production tracked)
+.env
+.env.local
+.env.*.local
+
+# Raw Kaiten backup, archives & one-time local migration helpers (never publish)
+backup_raw/
+*.zip
+scripts/prepare-assets.py
+scripts/optimize-media.py
+scripts/media-map.json
+
+# Internal editorial & technical reports
+editorial-tasks.md
+analytics-report.md
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log

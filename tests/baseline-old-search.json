@@ -1,0 +1,588 @@
+{
+  "zapret скачать": [
+    {
+      "slug": "zapret-2-presety-dns-hosts-telegram-i-blockcheck",
+      "title": "Zapret 2: пресеты, DNS, hosts, Telegram и BlockCheck",
+      "kind": "doc",
+      "score": 214
+    },
+    {
+      "slug": "unity-2020-3-27f1-ustanovka-i-nastroyka",
+      "title": "Unity 2020.3.27f1 - установка и настройка",
+      "kind": "doc",
+      "score": 212
+    },
+    {
+      "slug": "dns-vpn-i-zapret",
+      "title": "DNS, VPN и Zapret",
+      "kind": "doc",
+      "score": 106
+    }
+  ],
+  "скачать запрет": [
+    {
+      "slug": "unity-2020-3-27f1-ustanovka-i-nastroyka",
+      "title": "Unity 2020.3.27f1 - установка и настройка",
+      "kind": "doc",
+      "score": 211
+    },
+    {
+      "slug": "zapret-2-presety-dns-hosts-telegram-i-blockcheck",
+      "title": "Zapret 2: пресеты, DNS, hosts, Telegram и BlockCheck",
+      "kind": "doc",
+      "score": 202
+    },
+    {
+      "slug": "vpn-s-chego-nachat",
+      "title": "VPN - с чего начать?",
+      "kind": "doc",
+      "score": 103
+    }
+  ],
+  "zapret2": [
+    {
+      "slug": "sayty-perestali-rabotat-posle-zapuska-vpn-ili-zapret2",
+      "title": "Сайты перестали работать после запуска VPN или Zapret2",
+      "kind": "doc",
+      "score": 185
+    },
+    {
+      "slug": "zapret-2-presety-dns-hosts-telegram-i-blockcheck",
+      "title": "Zapret 2: пресеты, DNS, hosts, Telegram и BlockCheck",
+      "kind": "doc",
+      "score": 95
+    },
+    {
+      "slug": "zhurnal-obnovleniy",
+      "title": "Журнал обновлений",
+      "kind": "doc",
+      "score": 65
+    }
+  ],
+  "яфзкуе": [],
+  "запрет 2 телеграм": [
+    {
+      "slug": "zapret-2-presety-dns-hosts-telegram-i-blockcheck",
+      "title": "Zapret 2: пресеты, DNS, hosts, Telegram и BlockCheck",
+      "kind": "doc",
+      "score": 352
+    },
+    {
+      "slug": "zapret",
+      "title": "Zapret",
+      "kind": "group",
+      "score": 179
+    },
+    {
+      "slug": "sayty-perestali-rabotat-posle-zapuska-vpn-ili-zapret2",
+      "title": "Сайты перестали работать после запуска VPN или Zapret2",
+      "kind": "doc",
+      "score": 134
+    }
+  ],
+  "zapret dns": [
+    {
+      "slug": "zapret-2-presety-dns-hosts-telegram-i-blockcheck",
+      "title": "Zapret 2: пресеты, DNS, hosts, Telegram и BlockCheck",
+      "kind": "doc",
+      "score": 300
+    },
+    {
+      "slug": "dns-vpn-i-zapret",
+      "title": "DNS, VPN и Zapret",
+      "kind": "doc",
+      "score": 270
+    },
+    {
+      "slug": "sravnenie-dns-serverov",
+      "title": "Сравнение DNS-серверов",
+      "kind": "doc",
+      "score": 215
+    }
+  ],
+  "блокчек": [],
+  "roblox": [
+    {
+      "slug": "tipichnye-problemy-unity-roblox-studio-i-blender",
+      "title": "Типичные проблемы Unity, Roblox Studio и Blender",
+      "kind": "doc",
+      "score": 215
+    },
+    {
+      "slug": "roblox-studio-ustanovka-i-nastroyka",
+      "title": "Roblox Studio - установка и настройка",
+      "kind": "doc",
+      "score": 212
+    },
+    {
+      "slug": "dokumentaciya-igrovyh-dvizhkov-i-redaktorov",
+      "title": "Документация игровых движков и редакторов",
+      "kind": "doc",
+      "score": 65
+    }
+  ],
+  "кщидщч": [],
+  "roblxo": [],
+  "роблокс студио": [],
+  "как установить роблокс": [
+    {
+      "slug": "roblox-studio-ustanovka-i-nastroyka",
+      "title": "Roblox Studio - установка и настройка",
+      "kind": "doc",
+      "score": 289
+    },
+    {
+      "slug": "razrabotka-igr",
+      "title": "Разработка игр",
+      "kind": "group",
+      "score": 130
+    },
+    {
+      "slug": "everything-bystryy-poisk-faylov",
+      "title": "Everything - быстрый поиск файлов",
+      "kind": "doc",
+      "score": 75
+    }
+  ],
+  "роблокс не запускается": [
+    {
+      "slug": "tipichnye-problemy-unity-roblox-studio-i-blender",
+      "title": "Типичные проблемы Unity, Roblox Studio и Blender",
+      "kind": "doc",
+      "score": 264
+    },
+    {
+      "slug": "problemy-s-zapuskom-programm",
+      "title": "Проблемы с запуском программ",
+      "kind": "group",
+      "score": 200
+    },
+    {
+      "slug": "roblox-studio-ustanovka-i-nastroyka",
+      "title": "Roblox Studio - установка и настройка",
+      "kind": "doc",
+      "score": 133
+    }
+  ],
+  "unity": [
+    {
+      "slug": "tipichnye-problemy-unity-roblox-studio-i-blender",
+      "title": "Типичные проблемы Unity, Roblox Studio и Blender",
+      "kind": "doc",
+      "score": 215
+    },
+    {
+      "slug": "unity-2020-3-27f1-ustanovka-i-nastroyka",
+      "title": "Unity 2020.3.27f1 - установка и настройка",
+      "kind": "doc",
+      "score": 212
+    },
+    {
+      "slug": "besplatnye-kursy-i-obuchayushchie-platformy",
+      "title": "Бесплатные курсы и обучающие платформы",
+      "kind": "doc",
+      "score": 65
+    }
+  ],
+  "юнити": [
+    {
+      "slug": "tipichnye-problemy-unity-roblox-studio-i-blender",
+      "title": "Типичные проблемы Unity, Roblox Studio и Blender",
+      "kind": "doc",
+      "score": 117
+    },
+    {
+      "slug": "unity-2020-3-27f1-ustanovka-i-nastroyka",
+      "title": "Unity 2020.3.27f1 - установка и настройка",
+      "kind": "doc",
+      "score": 114
+    },
+    {
+      "slug": "besplatnye-kursy-i-obuchayushchie-platformy",
+      "title": "Бесплатные курсы и обучающие платформы",
+      "kind": "doc",
+      "score": 36
+    }
+  ],
+  "гтшен": [],
+  "Unity 2020.3.27f1": [
+    {
+      "slug": "unity-2020-3-27f1-ustanovka-i-nastroyka",
+      "title": "Unity 2020.3.27f1 - установка и настройка",
+      "kind": "doc",
+      "score": 312
+    },
+    {
+      "slug": "tipichnye-problemy-unity-roblox-studio-i-blender",
+      "title": "Типичные проблемы Unity, Roblox Studio и Blender",
+      "kind": "doc",
+      "score": 137
+    },
+    {
+      "slug": "dokumentaciya-igrovyh-dvizhkov-i-redaktorov",
+      "title": "Документация игровых движков и редакторов",
+      "kind": "doc",
+      "score": 77
+    }
+  ],
+  "питон": [
+    {
+      "slug": "python-ustanovka-i-nastroyka",
+      "title": "Python - установка и настройка",
+      "kind": "doc",
+      "score": 142
+    },
+    {
+      "slug": "interaktivnye-trenazhyory-po-programmirovaniyu",
+      "title": "Интерактивные тренажёры по программированию",
+      "kind": "doc",
+      "score": 65
+    },
+    {
+      "slug": "dokumentaciya-yazykov-programmirovaniya",
+      "title": "Документация языков программирования",
+      "kind": "doc",
+      "score": 64
+    }
+  ],
+  "phyton": [],
+  "блендер": [
+    {
+      "slug": "tipichnye-problemy-unity-roblox-studio-i-blender",
+      "title": "Типичные проблемы Unity, Roblox Studio и Blender",
+      "kind": "doc",
+      "score": 117
+    },
+    {
+      "slug": "blender-ustanovka-i-nastroyka",
+      "title": "Blender - установка и настройка",
+      "kind": "doc",
+      "score": 114
+    },
+    {
+      "slug": "3d-modelirovanie",
+      "title": "3D-моделирование",
+      "kind": "group",
+      "score": 36
+    }
+  ],
+  "фотошоп": [
+    {
+      "slug": "adobe-photoshop-ustanovka-i-nastroyka",
+      "title": "Adobe Photoshop - установка и настройка",
+      "kind": "doc",
+      "score": 89
+    },
+    {
+      "slug": "grafika-i-dizayn",
+      "title": "Графика и дизайн",
+      "kind": "group",
+      "score": 36
+    },
+    {
+      "slug": "graficheskie-i-multimediynye-redaktory",
+      "title": "Графические и мультимедийные редакторы",
+      "kind": "doc",
+      "score": 36
+    }
+  ],
+  "veyon": [
+    {
+      "slug": "veyon-rabota-na-zanyatii",
+      "title": "Veyon - работа на занятии",
+      "kind": "doc",
+      "score": 242
+    },
+    {
+      "slug": "veyon-ustanovka-i-nastroyka",
+      "title": "Veyon - установка и настройка",
+      "kind": "doc",
+      "score": 242
+    },
+    {
+      "slug": "veyon-ne-vidit-kompyutery-uchenikov",
+      "title": "Veyon не видит компьютеры учеников",
+      "kind": "doc",
+      "score": 242
+    }
+  ],
+  "вейон": [
+    {
+      "slug": "veyon-rabota-na-zanyatii",
+      "title": "Veyon - работа на занятии",
+      "kind": "doc",
+      "score": 142
+    },
+    {
+      "slug": "veyon-ustanovka-i-nastroyka",
+      "title": "Veyon - установка и настройка",
+      "kind": "doc",
+      "score": 142
+    },
+    {
+      "slug": "veyon-ne-vidit-kompyutery-uchenikov",
+      "title": "Veyon не видит компьютеры учеников",
+      "kind": "doc",
+      "score": 142
+    }
+  ],
+  "управление компьютерами учеников": [
+    {
+      "slug": "veyon-ustanovka-i-nastroyka",
+      "title": "Veyon - установка и настройка",
+      "kind": "doc",
+      "score": 81
+    },
+    {
+      "slug": "03-poleznye-programmy",
+      "title": "Полезные программы",
+      "kind": "group",
+      "score": 54
+    },
+    {
+      "slug": "podgotovka-kompyuterov-k-sleduyushchey-gruppe",
+      "title": "Подготовка компьютеров к следующей группе",
+      "kind": "doc",
+      "score": 44
+    }
+  ],
+  "не работает интернет": [
+    {
+      "slug": "wi-fi-podklyuchyon-no-interneta-net",
+      "title": "Wi-Fi подключён, но интернета нет",
+      "kind": "doc",
+      "score": 202
+    },
+    {
+      "slug": "veyon-ne-vidit-kompyutery-uchenikov",
+      "title": "Veyon не видит компьютеры учеников",
+      "kind": "doc",
+      "score": 174
+    },
+    {
+      "slug": "ne-otkryvaetsya-sayt",
+      "title": "Не открывается сайт",
+      "kind": "doc",
+      "score": 144
+    }
+  ],
+  "нет звука": [
+    {
+      "slug": "net-zvuka-na-kompyutere",
+      "title": "Нет звука на компьютере",
+      "kind": "doc",
+      "score": 270
+    },
+    {
+      "slug": "zhurnal-obnovleniy",
+      "title": "Журнал обновлений",
+      "kind": "doc",
+      "score": 77
+    },
+    {
+      "slug": "zvuk-i-periferiya",
+      "title": "Звук и периферия",
+      "kind": "group",
+      "score": 77
+    }
+  ],
+  "не работает проектор": [
+    {
+      "slug": "ne-rabotaet-proektor-ili-vtoroy-monitor",
+      "title": "Не работает проектор или второй монитор",
+      "kind": "doc",
+      "score": 318
+    },
+    {
+      "slug": "ne-rabotaet-menyu-pusk-ili-panel-zadach",
+      "title": "Не работает меню «Пуск» или панель задач",
+      "kind": "doc",
+      "score": 169
+    },
+    {
+      "slug": "zvuk-i-periferiya",
+      "title": "Звук и периферия",
+      "kind": "group",
+      "score": 152
+    }
+  ],
+  "тормозит ноутбук": [
+    {
+      "slug": "optimizaciya-slabyh-noutbukov",
+      "title": "Оптимизация слабых ноутбуков",
+      "kind": "doc",
+      "score": 137
+    }
+  ],
+  "как ускорить компьютер": [],
+  "очистка диска C": [
+    {
+      "slug": "crystaldiskinfo-proverka-sostoyaniya-ssd-i-hdd",
+      "title": "CrystalDiskInfo - проверка состояния SSD и HDD",
+      "kind": "doc",
+      "score": 109
+    },
+    {
+      "slug": "wiztree-bystryy-analiz-diska",
+      "title": "WizTree - быстрый анализ диска",
+      "kind": "doc",
+      "score": 82
+    },
+    {
+      "slug": "zhurnal-obnovleniy",
+      "title": "Журнал обновлений",
+      "kind": "doc",
+      "score": 24
+    }
+  ],
+  "установка программ": [
+    {
+      "slug": "02-ustanovka-programm",
+      "title": "Установка программ",
+      "kind": "group",
+      "score": 365
+    },
+    {
+      "slug": "unigetui-ustanovka-i-obnovlenie-programm",
+      "title": "UniGetUI - установка и обновление программ",
+      "kind": "doc",
+      "score": 338
+    },
+    {
+      "slug": "yandeks-brauzer-ustanovka-i-nastroyka",
+      "title": "Яндекс Браузер - установка и настройка",
+      "kind": "doc",
+      "score": 272
+    }
+  ],
+  "не устанавливается программа": [
+    {
+      "slug": "yandeks-brauzer-ustanovka-i-nastroyka",
+      "title": "Яндекс Браузер - установка и настройка",
+      "kind": "doc",
+      "score": 79
+    }
+  ],
+  "подготовка к занятию": [
+    {
+      "slug": "podgotovka-k-otkrytomu-zanyatiyu",
+      "title": "Подготовка к открытому занятию",
+      "kind": "doc",
+      "score": 188
+    },
+    {
+      "slug": "podgotovka-k-uchebnym-modulyam",
+      "title": "Подготовка к учебным модулям",
+      "kind": "group",
+      "score": 154
+    },
+    {
+      "slug": "podgotovka-kompyuterov-uchenikov",
+      "title": "Подготовка компьютеров учеников",
+      "kind": "group",
+      "score": 154
+    }
+  ],
+  "новый тьютор": [
+    {
+      "slug": "zhurnal-obnovleniy",
+      "title": "Журнал обновлений",
+      "kind": "doc",
+      "score": 109
+    },
+    {
+      "slug": "s-chego-nachat-diagnostiku",
+      "title": "С чего начать диагностику",
+      "kind": "doc",
+      "score": 79
+    },
+    {
+      "slug": "obratnaya-svyaz",
+      "title": "Обратная связь",
+      "kind": "doc",
+      "score": 49
+    }
+  ],
+  "виндовс 11": [
+    {
+      "slug": "pervonachalnaya-nastroyka-windows-10-i-11",
+      "title": "Первоначальная настройка Windows 10 и 11",
+      "kind": "doc",
+      "score": 205
+    },
+    {
+      "slug": "nastroyka-dns-v-windows",
+      "title": "Настройка DNS в Windows",
+      "kind": "doc",
+      "score": 159
+    },
+    {
+      "slug": "nastroyka-obnovleniy-windows",
+      "title": "Настройка обновлений Windows",
+      "kind": "doc",
+      "score": 120
+    }
+  ],
+  "повершелл": [],
+  "Visual C++": [
+    {
+      "slug": "oshibki-dll-visual-c-net-i-directx",
+      "title": "Ошибки DLL, Visual C++, .NET и DirectX",
+      "kind": "doc",
+      "score": 255
+    },
+    {
+      "slug": "zhurnal-obnovleniy",
+      "title": "Журнал обновлений",
+      "kind": "doc",
+      "score": 77
+    },
+    {
+      "slug": "problemy-s-zapuskom-programm",
+      "title": "Проблемы с запуском программ",
+      "kind": "group",
+      "score": 77
+    }
+  ],
+  "C#": [
+    {
+      "slug": "dokumentaciya-yazykov-programmirovaniya",
+      "title": "Документация языков программирования",
+      "kind": "doc",
+      "score": 67
+    },
+    {
+      "slug": "besplatnye-kursy-i-obuchayushchie-platformy",
+      "title": "Бесплатные курсы и обучающие платформы",
+      "kind": "doc",
+      "score": 37
+    },
+    {
+      "slug": "dokumentaciya-igrovyh-dvizhkov-i-redaktorov",
+      "title": "Документация игровых движков и редакторов",
+      "kind": "doc",
+      "score": 37
+    }
+  ],
+  "0xc000007b": [],
+  "ipconfig": [
+    {
+      "slug": "diagnostika-skorosti-pinga-i-poter-paketov",
+      "title": "Диагностика скорости, пинга и потерь пакетов",
+      "kind": "doc",
+      "score": 65
+    },
+    {
+      "slug": "instrumenty-diagnostiki-dostupa",
+      "title": "Инструменты диагностики доступа",
+      "kind": "doc",
+      "score": 65
+    },
+    {
+      "slug": "nastroyka-ip-dns-i-dhcp",
+      "title": "Настройка IP, DNS и DHCP",
+      "kind": "doc",
+      "score": 65
+    }
+  ]
+}

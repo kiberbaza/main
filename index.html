@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="KiberБАЗА — внутренний технический и методический справочник для тьюторов KIBERone."
+    />
+    <title>KiberБАЗА — База знаний тьюторов KIBERone</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kiberbaza-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <canvas id="reactive-matrix" class="reactive-matrix" aria-hidden="true" hidden></canvas>
+
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <div id="app-shell" class="app-shell">
+      <header class="site-header" role="banner">
+        <div class="site-header__inner">
+          <div class="site-header__left">
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="icon-btn mobile-only"
+              aria-label="Открыть навигацию"
+              aria-controls="mobile-nav-dialog"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="15" y2="17" />
+              </svg>
+            </button>
+
+            <a href="#/" class="brand-logo" aria-label="KiberБАЗА — на главную">
+              <span class="brand-logo__frame">
+                <img
+                  class="brand-logo__img brand-logo__img--dark"
+                  src="/media/logo-kiberbaza-dark.png"
+                  alt="KiberБАЗА"
+                  width="172"
+                  height="28"
+                  decoding="async"
+                />
+                <img
+                  class="brand-logo__img brand-logo__img--light"
+                  src="/media/logo-kiberbaza-light.png"
+                  alt="KiberБАЗА"
+                  width="172"
+                  height="28"
+                  decoding="async"
+                />
+              </span>
+            </a>
+          </div>
+
+          <div class="site-header__actions">
+            <button
+              type="button"
+              id="header-search-btn"
+              class="search-trigger"
+              aria-label="Поиск по базе знаний (Ctrl+K)"
+            >
+              <svg class="search-trigger__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <span class="search-trigger__placeholder">Поиск по гайдам...</span>
+              <kbd class="kbd-badge" id="search-kbd">Ctrl K</kbd>
+            </button>
+
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="icon-btn"
+              aria-label="Переключить на светлую тему"
+              title="Сменить тему оформления"
+            >
+              <svg class="theme-icon theme-icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+              <svg class="theme-icon theme-icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="workspace-layout" class="workspace-layout">
+        <div class="sidebar-shell" id="sidebar-shell">
+          <aside id="desktop-sidebar" class="sidebar" aria-label="Навигация по базе знаний">
+            <div class="sidebar__inner" id="sidebar-scroll">
+              <div class="sidebar__top">
+                <a href="#/" class="sidebar__home-link" data-nav-home>
+                  <svg class="cat-icon cat-icon--branch-neutral" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                  <span>Каталог разделов</span>
+                </a>
+                <a href="#/doc/novomu-tyutoru" class="sidebar__home-link" data-route="#/doc/novomu-tyutoru">
+                  <svg class="cat-icon cat-icon--branch-6" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+                  </svg>
+                  <span>Новому тьютору</span>
+                </a>
+              </div>
+
+              <div class="sidebar__tree-head">
+                <span class="sidebar__tree-label">Разделы</span>
+                <button
+                  type="button"
+                  id="sidebar-collapse-all"
+                  class="sidebar-mini-btn"
+                  title="Свернуть все разделы"
+                  aria-label="Свернуть все разделы"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="7 11 12 6 17 11" />
+                    <polyline points="7 18 12 13 17 18" />
+                  </svg>
+                </button>
+              </div>
+
+              <nav id="sidebar-tree" class="nav-tree" aria-label="Дерево документов"></nav>
+            </div>
+          </aside>
+
+          <button
+            type="button"
+            id="sidebar-collapse-btn"
+            class="sidebar-edge-toggle desktop-only"
+            aria-label="Свернуть боковое меню"
+            aria-controls="desktop-sidebar"
+            aria-expanded="true"
+            title="Свернуть или раскрыть боковое меню"
+          >
+            <svg class="sidebar-edge-toggle__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="content-area">
+          <div class="content-columns" id="content-columns">
+            <main id="main-content" class="main-content" tabindex="-1">
+              <div id="page-root" class="page-root">
+                <div class="loading-state" aria-live="polite">Загрузка базы знаний…</div>
+              </div>
+              <footer class="site-footer" role="contentinfo">
+                <button
+                  type="button"
+                  id="footer-easter-egg"
+                  class="site-footer__sign"
+                  aria-label="Создано тьютором для тьюторов"
+                >
+                  <span>Создано тьютором для тьюторов</span>
+                  <span class="site-footer__heart" aria-hidden="true">💙</span>
+                </button>
+                <div class="site-footer__links">
+                  <a href="#/doc/zhurnal-obnovleniy">Журнал обновлений</a>
+                  <span aria-hidden="true">·</span>
+                  <a href="#/doc/obratnaya-svyaz">Обратная связь</a>
+                </div>
+              </footer>
+            </main>
+
+            <aside id="toc-rail" class="toc-rail" aria-label="Оглавление статьи" hidden>
+              <div class="toc-rail__inner" id="toc-scroll">
+                <div class="toc-rail__title">На этой странице</div>
+                <nav id="toc-nav" class="toc-nav" aria-label="Разделы текущей статьи"></nav>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-dialog" class="drawer-dialog" aria-label="Меню базы знаний">
+      <div class="drawer-panel">
+        <div class="drawer-panel__head">
+          <span class="drawer-panel__title">Навигация</span>
+          <div class="drawer-panel__head-actions">
+            <button
+              type="button"
+              id="mobile-collapse-all"
+              class="icon-btn icon-btn--compact"
+              title="Свернуть все разделы"
+              aria-label="Свернуть все разделы"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="7 11 12 6 17 11" />
+                <polyline points="7 18 12 13 17 18" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="mobile-menu-close"
+              class="icon-btn"
+              aria-label="Закрыть навигацию"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="drawer-panel__body">
+          <div class="sidebar__top">
+            <a href="#/" class="sidebar__home-link" data-nav-home>
+              <svg class="cat-icon cat-icon--branch-neutral" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Каталог разделов</span>
+            </a>
+            <a href="#/doc/novomu-tyutoru" class="sidebar__home-link" data-route="#/doc/novomu-tyutoru">
+              <svg class="cat-icon cat-icon--branch-6" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+              </svg>
+              <span>Новому тьютору</span>
+            </a>
+          </div>
+          <nav id="mobile-sidebar-tree" class="nav-tree" aria-label="Дерево документов (мобильное)"></nav>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Command Palette Search -->
+    <dialog id="search-dialog" class="search-dialog" aria-label="Поиск по базе знаний">
+      <div class="search-modal">
+        <div class="search-modal__input-row">
+          <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            id="search-input"
+            class="search-modal__input"
+            type="text"
+            inputmode="search"
+            placeholder="Поиск разделов, гайдов, команд, ошибок…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Поисковый запрос"
+            aria-controls="search-results"
+            aria-autocomplete="list"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-modal__clear"
+            aria-label="Очистить запрос"
+            hidden
+          >
+            Очистить
+          </button>
+          <button
+            type="button"
+            id="search-close-btn"
+            class="icon-btn icon-btn--compact"
+            aria-label="Закрыть поиск"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="search-results" class="search-modal__body" role="listbox" aria-label="Результаты поиска"></div>
+
+        <div class="search-modal__footer" aria-hidden="true">
+          <span><kbd class="kbd-mini">↑</kbd> <kbd class="kbd-mini">↓</kbd> выбор</span>
+          <span><kbd class="kbd-mini">Enter</kbd> перейти</span>
+          <span><kbd class="kbd-mini">Esc</kbd> закрыть</span>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Interactive First-Visit Onboarding Modal -->
+    <dialog id="onboarding-dialog" class="onboarding-dialog" aria-label="Знакомство с KiberБАЗОЙ"></dialog>
+
+    <!-- Image Lightbox -->
+    <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Просмотр изображения">
+      <div class="lightbox-panel">
+        <div class="lightbox-panel__bar">
+          <span id="lightbox-caption" class="lightbox-panel__caption"></span>
+          <button
+            type="button"
+            id="lightbox-close-btn"
+            class="icon-btn"
+            aria-label="Закрыть просмотр изображения"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="lightbox-panel__stage">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Subtle Copy Toast -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Back-to-top button with SVG reading progress ring -->
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Вернуться наверх"
+      hidden
+    >
+      <svg class="back-to-top__ring" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="back-to-top__track" cx="22" cy="22" r="20" />
+        <circle
+          id="back-to-top-progress"
+          class="back-to-top__progress"
+          cx="22"
+          cy="22"
+          r="20"
+        />
+      </svg>
+      <svg class="back-to-top__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 18V6" />
+        <path d="M6.5 11.5L12 6L17.5 11.5" />
+      </svg>
+    </button>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
