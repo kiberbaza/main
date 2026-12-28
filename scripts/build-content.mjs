@@ -306,6 +306,7 @@ let missingMediaCount = 0;
 function resolveHref(rawHref) {
   const href = String(rawHref || '').trim();
   if (!href) return { href: '#', internal: true };
+  if (href.startsWith('#/')) return { href, internal: true };
   if (href.startsWith('mailto:') || href.startsWith('tel:')) {
     return { href, internal: false, isMail: true };
   }
@@ -938,11 +939,136 @@ const QUICK_START_MAP = {
   }
 };
 
+function applyChangelogReleaseEntries(rawLayout) {
+  if (!rawLayout || !Array.isArray(rawLayout.content)) return rawLayout;
+  const clone = JSON.parse(JSON.stringify(rawLayout));
+  const content = clone.content;
+
+  // 1. Update header date line
+  for (const node of content) {
+    if (node.type === 'paragraph' && Array.isArray(node.content)) {
+      const txt = extractPlainText(node);
+      if (/^Последнее обновление журнала:/i.test(txt)) {
+        node.content = [{ type: 'text', text: 'Последнее обновление журнала: 28 декабря 2026.' }];
+        break;
+      }
+    }
+  }
+
+  // Helper builders for clean native ProseMirror nodes
+  const p = (...parts) => ({ type: 'paragraph', attrs: { textAlign: 'left' }, content: parts });
+  const t = (text, marks) => (marks ? { type: 'text', text, marks } : { type: 'text', text });
+  const b = (text) => t(text, [{ type: 'strong', attrs: {} }]);
+  const link = (text, href) => t(text, [{ type: 'link', attrs: { href } }]);
+  const li = (...parts) => ({ type: 'list_item', content: [p(...parts)] });
+
+  // 2. Insert featured announcement callout right after "Обрати внимание"
+  const attentionIdx = content.findIndex(
+    (n) => n.type === 'heading2' && /обрати внимание/i.test(extractPlainText(n))
+  );
+  if (attentionIdx !== -1) {
+    const migrationCallout = {
+      type: 'alert',
+      attrs: { type: 'info' },
+      content: [
+        {
+          type: 'heading3',
+          attrs: { id: 'kiberbaza-own-platform', textAlign: 'left' },
+          content: [t('Переезд с Kaiten на собственный сайт KiberБАЗЫ')]
+        },
+        p(
+          t(
+            'KiberБАЗА полностью переехала с Kaiten на собственную быструю веб-платформу. Все 154 инструкции, иллюстрации и ссылки сохранены, а сам справочник стал работать заметно быстрее на школьных ноутбуках и смартфонах, получил умный поиск, тёмную и светлую темы и интерактивное знакомство с сайтом.'
+          )
+        ),
+        p(
+          link('Открыть главную страницу', '#/'),
+          t(' · '),
+          link('Что именно изменилось', '#/doc/zhurnal-obnovleniy?s=28-dekabrya-2026-pereezd-s-kaiten-na-sobstvennyy-sayt')
+        )
+      ]
+    };
+    content.splice(attentionIdx + 1, 0, migrationCallout);
+  }
+
+  // 3. Insert detailed 28 December 2026 release notes at top of "Декабрь 2026"
+  const decIdx = content.findIndex(
+    (n) => n.type === 'heading3' && /декабрь 2026/i.test(extractPlainText(n))
+  );
+  if (decIdx !== -1) {
+    const releaseNodes = [
+      {
+        type: 'heading3',
+        attrs: { id: '28-dekabrya-2026', textAlign: 'left' },
+        content: [t('28 декабря 2026 — Переезд с Kaiten на собственный сайт')]
+      },
+      p(
+        t(
+          'Главное обновление проекта: база знаний больше не зависит от внешней платформы Kaiten и работает как самостоятельный лёгкий веб-сайт по адресу '
+        ),
+        link('kiberbaza.github.io/main', '#/'),
+        t('.')
+      ),
+      {
+        type: 'bullet_list',
+        content: [
+          li(
+            b('Полный перенос материалов: '),
+            t(
+              'сохранены все 154 статьи, 7 тематических разделов, 34 подраздела и иллюстрации. Сайт быстро открывается даже на слабых школьных ноутбуках и адаптирован под телефоны.'
+            )
+          ),
+          li(
+            b('Новый интерфейс и две темы оформления: '),
+            t(
+              'единый фирменный стиль KiberБАЗЫ с тёмной темой по умолчанию и проработанной светлой темой, интерактивным фоном на главной, фигуркой Ромчика и витриной сервисов '
+            ),
+            link('Отчеты', '#/doc/kiberbaza-otchety'),
+            t(', '),
+            link('Доктор', '#/doc/kiberbaza-doktor'),
+            t(' и '),
+            link('Арена', '#/doc/kiberbaza-arena'),
+            t('.')
+          ),
+          li(
+            b('Умный поиск (Ctrl+K): '),
+            t(
+              'понимает разговорные запросы («не запускается роблокс», «очистка диска C», «не устанавливается программа»), исправляет опечатки и раскладку клавиатуры, сохраняет технические термины (C++, C#, .NET, ipconfig), фильтрует выдачу по категориям и переходит прямо к нужному подразделу статьи.'
+            )
+          ),
+          li(
+            b('Удобная навигация и чтение: '),
+            t(
+              'плавное сворачиваемое боковое меню с запоминанием раскрытых веток и кнопкой «Свернуть все разделы», закреплённое оглавление справа с подсветкой текущего шага, копирование прямой ссылки на любой заголовок, просмотр иллюстраций в полном размере и кнопка возврата наверх.'
+            )
+          ),
+          li(
+            b('Интерактивное знакомство с сайтом: '),
+            t(
+              'короткий 5-слайдовый тур с живыми демонстрациями поиска, навигации и сервисов при первом визите. Его всегда можно запустить повторно из бокового меню — пункт «Знакомство с сайтом».'
+            )
+          ),
+          li(
+            b('Обновлённая обратная связь и порядок в ссылках: '),
+            t(
+              'в конце каждой статьи появилась кнопка «Сообщить об ошибке» с автоматической подстановкой названия и адреса страницы, а все внутренние ссылки переведены на локальные маршруты без битых переходов.'
+            )
+          )
+        ]
+      }
+    ];
+    content.splice(decIdx + 1, 0, ...releaseNodes);
+  }
+
+  return clone;
+}
+
 for (const item of visibleItems) {
   if (item.entity_type !== 'document') continue;
   const node = byUid.get(item.uid);
   const meta = fullDocMeta.get(item.uid);
-  const rawLayout = docLayouts.get(item.uid);
+  const baseLayout = docLayouts.get(item.uid);
+  const rawLayout = node.slug === 'zhurnal-obnovleniy' ? applyChangelogReleaseEntries(baseLayout) : baseLayout;
   const { html, toc, verificationNote, specs, sanitizedLayout, leadText, sectionChunks } = renderDocument(
     rawLayout,
     node.slug
@@ -965,7 +1091,10 @@ for (const item of visibleItems) {
     uid: node.uid,
     slug: node.slug,
     title: stripLeadingEmoji(node.title),
-    updated: meta?.updated || node.updated || null,
+    updated:
+      node.slug === 'zhurnal-obnovleniy'
+        ? '2026-12-28T18:30:00.000Z'
+        : meta?.updated || node.updated || null,
     verificationNote,
     specs,
     quickStart: QUICK_START_MAP[node.slug] || null,
