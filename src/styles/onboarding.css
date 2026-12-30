@@ -1690,17 +1690,6 @@ html.is-onboarding-open {
   transform: scale(1);
 }
 
-/* Sidebar replay launcher button */
-.nav-leaf--action {
-  appearance: none;
-  width: 100%;
-  border: none;
-  background: transparent;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
 /* ==========================================================================
    Responsive Adaptation (1366x768, 768x1024, 390x844, 360x800, 320x568)
    ========================================================================== */

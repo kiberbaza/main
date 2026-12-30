@@ -241,7 +241,7 @@ export function initSearchDialog(params: {
             ${sectionTag}
           </div>
           ${crumbsText ? `<div class="search-item__crumbs">${highlightSafe(crumbsText, hit.highlightTerms)}</div>` : ''}
-          ${hit.snippet ? `<div class="search-item__snippet">${highlightSafe(hit.snippet, hit.highlightTerms)}</div>` : ''}
+          ${hit.snippet ? `<div class="search-item__snippet">${highlightSafe(hit.snippet.replace(/(?:☐|\[ \])\s+/gu, ''), hit.highlightTerms)}</div>` : ''}
           ${subLinksHtml}
         </div>
       </a>

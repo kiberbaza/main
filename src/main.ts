@@ -3,6 +3,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/prose.css';
+import './styles/checklists.css';
 
 import type { DocPayload, Manifest } from './types';
 import { initReactiveMatrix } from './components/ReactiveMatrix';
@@ -311,6 +312,24 @@ async function bootstrap() {
       if (oldestKey !== undefined) docCache.delete(oldestKey);
     }
   }
+  const pending = new Map<string, Promise<DocPayload>>();
+  function loadDoc(slug: string): Promise<DocPayload> {
+    const cached = docCache.get(slug);
+    if (cached) return Promise.resolve(cached);
+    const loading = pending.get(slug);
+    if (loading) return loading;
+    const request = fetch(assetUrl(`data/docs/${encodeURIComponent(slug)}.json`))
+      .then(async res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const doc = (await res.json()) as DocPayload;
+        cacheDoc(slug, doc);
+        return doc;
+      })
+      .finally(() => pending.delete(slug));
+    pending.set(slug, request);
+    return request;
+  }
+
   let renderSeq = 0;
   let isFirstRender = true;
 
@@ -348,7 +367,7 @@ async function bootstrap() {
         renderNotFound(pageRoot, parsed.slug);
         document.title = 'Раздел не найден — KiberБАЗА';
       } else {
-        renderGroupView(pageRoot, group);
+        renderGroupView(pageRoot, group, loadDoc);
         sidebar.setActiveRoute(parsed.baseHash, initialLoad);
         recordRecentVisit(parsed.baseHash, group.title, group.slug);
         document.title = `${group.title} — KiberБАЗА`;
@@ -362,10 +381,7 @@ async function bootstrap() {
     if (!doc) {
       pageRoot.innerHTML = `<div class="loading-state" aria-live="polite">Загрузка статьи…</div>`;
       try {
-        const res = await fetch(assetUrl(`data/docs/${encodeURIComponent(parsed.slug)}.json`));
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        doc = (await res.json()) as DocPayload;
-        cacheDoc(parsed.slug, doc);
+        doc = await loadDoc(parsed.slug);
       } catch {
         if (seq !== renderSeq) return;
         clearTocRail(tocRail, tocNav, contentColumns);
@@ -394,7 +410,11 @@ async function bootstrap() {
     document.title = `${doc.title} — KiberБАЗА`;
 
     if (parsed.sectionId) {
-      const target = document.getElementById(parsed.sectionId);
+      // Older column heading links used an extra -2 suffix.
+      const target = document.getElementById(parsed.sectionId) ??
+        (parsed.sectionId.endsWith('-2')
+          ? pageRoot.querySelector<HTMLElement>('.doc-column .doc-heading#' + CSS.escape(parsed.sectionId.slice(0, -2)))
+          : null);
       if (target) {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
         target.classList.remove('is-target-highlight');

@@ -1,4 +1,5 @@
 import type { DocPayload, GroupPage, Manifest, TocItem } from '../types';
+import { checklistGroup, mountChecklist, mountChecklistCards } from './Checklist';
 import { renderCategoryIcon } from './Icons';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -35,7 +36,8 @@ function formatDate(iso: string | null): string {
     return new Intl.DateTimeFormat('ru-RU', {
       day: 'numeric',
       month: 'long',
-      year: 'numeric'
+      year: 'numeric',
+      timeZone: 'UTC'
     }).format(new Date(iso));
   } catch {
     return '';
@@ -286,7 +288,8 @@ export function renderDashboard(
   });
 }
 
-export function renderGroupView(container: HTMLElement, group: GroupPage) {
+export function renderGroupView(container: HTMLElement, group: GroupPage, loadDoc: (slug: string) => Promise<DocPayload>) {
+  const isChecklistGroup = group.slug === checklistGroup;
   const crumbsHtml = [
     `<a href="#/">Главная</a>`,
     ...group.breadcrumbs.map((b) => {
@@ -315,7 +318,7 @@ export function renderGroupView(container: HTMLElement, group: GroupPage) {
       <header class="article-header">
         <h1 class="article-title">${escapeHtml(group.title)}</h1>
         <div class="article-meta">
-          <span class="article-meta__time">${group.items.length} ${pluralRu(group.items.length, ['статья', 'статьи', 'статей'])}</span>
+          <span class="article-meta__time">${group.items.length} ${pluralRu(group.items.length, isChecklistGroup ? ['чек-лист', 'чек-листа', 'чек-листов'] : ['статья', 'статьи', 'статей'])}</span>
         </div>
       </header>
 
@@ -334,6 +337,7 @@ export function renderGroupView(container: HTMLElement, group: GroupPage) {
       </div>
     </div>
   `;
+  if (isChecklistGroup) mountChecklistCards(container, group, loadDoc);
 }
 
 export function renderNotFound(container: HTMLElement, missingPath: string) {
@@ -699,7 +703,7 @@ export function renderArticleView(params: {
       <header class="article-header">
         <h1 class="article-title">${escapeHtml(doc.title)}</h1>
         <div class="article-meta">
-          <span class="article-meta__time">Чтение: ~${doc.readingMinutes} мин</span>
+          <span class="article-meta__time">${doc.breadcrumbs.some(b => b.slug === checklistGroup) ? 'Чек-лист' : `Чтение: ~${doc.readingMinutes} мин`}</span>
           ${dateOrVerifyHtml}
         </div>
       </header>
@@ -717,6 +721,15 @@ export function renderArticleView(params: {
   `;
 
   const articleEl = container.querySelector<HTMLElement>('.article-view')!;
+  const prose = articleEl.querySelector<HTMLElement>('#article-prose')!;
+  if (doc.updated && !doc.verificationNote && doc.html.includes('Последнее обновление:')) {
+    const date = formatDate(doc.updated).replace(/\s+г\.$/u, '');
+    const stamp = `Последнее обновление: ${date} года.`;
+    for (const p of prose.querySelectorAll(':scope > p')) {
+      if (!p.childElementCount && p.textContent.trim().replace(/\s+/g, ' ') === stamp) p.remove();
+    }
+  }
+  mountChecklist(prose, doc);
 
   const copyTemplateBtn = articleEl.querySelector<HTMLButtonElement>('#copy-feedback-template');
   if (copyTemplateBtn && feedbackContext) {

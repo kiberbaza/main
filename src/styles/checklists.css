@@ -1,0 +1,197 @@
+/* Checklist directory */
+.group-item-card.check-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+}
+.check-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--card-color);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: var(--radius-md);
+}
+.check-card__copy { display: grid; gap: 4px; }
+.check-card__progress {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: .88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.check-card__progress svg { color: var(--accent); }
+.check-card__progress.is-complete,
+.check-card__progress.is-complete svg,
+.check-count.is-complete { color: var(--status-success); }
+.check-card > svg {
+  color: var(--ink-muted);
+  width: 17px;
+  transition: transform .18s var(--ease-out);
+}
+.check-card:hover > svg { color: var(--accent); transform: translateX(3px); }
+
+/* Article progress */
+.check-panel {
+  --fill: var(--accent);
+  max-width: var(--content-max);
+  margin: 0 0 1.15em;
+  padding: 10px 18px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.check-panel.is-complete { --fill: var(--status-success); }
+.check-panel__row, .check-panel button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.check-panel__row {
+  justify-content: space-between;
+  margin-bottom: 8px;
+  min-height: 40px;
+  line-height: 1.3;
+}
+.check-panel__row strong {
+  color: var(--fill);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.check-panel button {
+  background: none;
+  border: 0;
+  padding: 0 8px;
+  margin-right: -8px;
+  min-height: 40px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.check-panel button:disabled { color: var(--ink-muted); cursor: default; }
+.check-panel button:enabled:hover { background: var(--bg-hover); color: var(--ink-primary); }
+.check-panel button svg { width: 16px; height: 16px; }
+.check-panel__track { display: flex; gap: 5px; }
+.check-panel__track i {
+  flex: 1;
+  background: var(--border-strong);
+  border-radius: 3px;
+  height: 7px;
+  transition: background-color .22s;
+}
+.check-panel__track i.filled { background: var(--fill); }
+.check-panel small { color: var(--ink-secondary); }
+.prose .check-panel + .doc-heading,
+.prose .check-list + .doc-heading { margin-top: 1.35rem; }
+.prose:has(.check-count) { max-width: var(--content-max); }
+.check-count {
+  margin-left: auto;
+  color: var(--ink-secondary);
+  font: 500 .85rem var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Keep native inputs for keyboard navigation and assistive technology. */
+.prose ul.check-list { padding: 0; }
+.prose li.check-item {
+  list-style: none;
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: background-color .18s;
+}
+.prose .check-item + .check-item { border-top: 0; }
+.check-item:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.check-item:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.check-item:only-child { border-radius: var(--radius-md); }
+.check-item label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 18px;
+  line-height: 1.48;
+  font-size: 1rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.check-item input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.check-box {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: .06em;
+  border-radius: 6px;
+  border: 2px solid var(--ink-muted);
+  background: var(--bg-canvas);
+  transition: background-color .16s, border-color .16s;
+}
+.check-box svg {
+  color: var(--bg-canvas);
+  stroke-width: 3;
+  width: 17px;
+  height: 17px;
+  transform: scale(0);
+  transition: transform .2s cubic-bezier(.15, 1.7, .35, 1);
+}
+@media (hover: hover) {
+  .prose .check-item:hover { background: var(--bg-hover); }
+  .check-item:hover .check-box { border-color: var(--accent); }
+}
+.check-item input:focus-visible + .check-box,
+.check-panel button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.check-item input:checked + .check-box {
+  border-color: var(--status-success);
+  background: var(--status-success);
+}
+.check-item input:checked + .check-box svg { transform: scale(1); }
+.check-item input:checked ~ span:last-child { color: var(--ink-secondary); }
+.prose li.check-item:has(input:checked) {
+  background: color-mix(in srgb, var(--status-success) 6%, var(--bg-surface));
+}
+
+@media (max-width: 640px) {
+  .group-item-card.check-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 14px;
+  }
+  .check-card__icon { width: 36px; height: 36px; align-self: start; }
+  .check-card__progress { grid-column: 2; flex-direction: row-reverse; justify-content: start; }
+  .check-card__progress svg { width: 20px; height: 20px; }
+  .check-card > svg { display: none; }
+  .check-item label { padding: 13px 12px; gap: 12px; }
+  .check-panel { padding: 8px 12px 14px; }
+  .check-panel__row strong { font-size: .92rem; }
+  .check-panel button { font-size: .82rem; }
+  .prose h2:has(.check-count) { font-size: 1.24rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-panel__track i, .check-item .check-box, .check-item svg,
+  .prose li.check-item, .check-card > svg { transition: none; }
+}
+@media print, (forced-colors: active) {
+  .check-item input { position: static; width: 20px; height: 20px; opacity: 1; }
+  .check-box { display: none; }
+}
+@media print {
+  .check-panel { display: none; }
+  .check-item { break-inside: avoid; }
+}

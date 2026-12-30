@@ -418,7 +418,9 @@ function renderDocument(rawLayout, docSlug) {
 
   function renderNode(node, ctx = { inColumns: false, stripLinkEmoji: false }) {
     if (!node || typeof node !== 'object') return '';
-    const children = Array.isArray(node.content)
+    // Tables and columns render their children below with their own context.
+    // Walking them twice reserved phantom heading IDs in the table of contents.
+    const children = node.type !== 'columns' && node.type !== 'table' && Array.isArray(node.content)
       ? node.content.map((c) => renderNode(c, ctx)).join('')
       : '';
 
@@ -444,9 +446,7 @@ function renderDocument(rawLayout, docSlug) {
         if (!rawPlain) return '';
         const cleanLabel = stripLeadingEmoji(rawPlain) || rawPlain;
         const id = makeHeadingId(cleanLabel, node.attrs?.id);
-        if (!ctx.inColumns) {
-          toc.push({ id, text: cleanLabel, level });
-        }
+        toc.push({ id, text: cleanLabel, level });
         const tag = `h${level}`;
         const anchorHref = `#/doc/${docSlug}?s=${id}`;
         const displayHtml = ctx.inColumns

@@ -682,6 +682,17 @@
   overflow-wrap: break-word;
 }
 
+/* Sidebar replay launcher button */
+.nav-leaf--action {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .nav-leaf:hover {
   background: var(--bg-hover);
   color: var(--ink-primary);

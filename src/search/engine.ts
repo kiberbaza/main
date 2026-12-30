@@ -880,7 +880,9 @@ export class KiberSearchEngine {
         intent.primary !== 'install_error' &&
         acc.titleMatchedGroups.size > 0
       ) {
-        if (doc.category === 'program' && phraseBonus >= 42) intentBonus += 125;
+        // A single broad subject can refer to a whole category (e.g. Windows).
+        if (doc.category === 'section' && groups.length === 1 && phraseBonus >= 42) intentBonus += 55;
+        else if (doc.category === 'program' && phraseBonus >= 42) intentBonus += 125;
         else if (doc.category !== 'section' && phraseBonus >= 42) intentBonus += 55;
         else if (doc.category !== 'section') intentBonus += 20;
       }
